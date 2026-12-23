@@ -5,34 +5,23 @@
 browser = "zen-browser"
 terminal = "kitty"
 main_mod = "SUPER"
-app_launcher = "cd " .. os.getenv("HOME") .. "/.config/october-config/styles && wofi -S drun"
-wallpaper_script = os.getenv("HOME") .. "/.config/october-config/scripts/update-wall.sh"
+ipc = "noctalia msg "
 
-require("base/colors")
 require("base/monitors")
-
---
--- Environment variables
---
-
-hl.env("HYPRSHOT_DIR", os.getenv("HOME") .. "/Pictures/screenshots")
 
 --
 -- Autostart
 --
 
 hl.on("hyprland.start", function ()
-    hl.exec_cmd("quickshell")
-    hl.exec_cmd("swayosd-server")
-    hl.exec_cmd("awww-daemon")
-    hl.exec_cmd(wallpaper_script)
+    hl.exec_cmd("noctalia")
 end)
 
 --
 -- Windows and workspaces
 --
 
-local suppressMaximizeRule = hl.window_rule({
+hl.window_rule({
     name  = "suppress-maximize-events",
     match = { class = ".*" },
     suppress_event = "maximize",
@@ -49,6 +38,24 @@ hl.window_rule({
         pin        = false,
     },
     no_focus = true,
+})
+
+-- Noctalia Settings
+hl.window_rule({
+    match = { class = "dev.noctalia.Noctalia" },
+    float = true,
+    size = { 1080, 920 },
+})
+
+hl.layer_rule({
+  name = "noctalia",
+  match = {
+    namespace = "^noctalia-(bar-.+|notification|dock|panel|attached-panel|osd|window-switcher)$",
+  },
+  no_anim = true,
+  ignore_alpha = 0.5,
+  blur = true,
+  blur_popups = true,
 })
 
 require("base/bindings")

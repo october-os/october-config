@@ -16,9 +16,4 @@ touch $octoberConfigDir/hypr/user/hyprland.lua
 # Symlink everything to the right place
 ln -sf $octoberConfigDir/hypr $dotConfig/hypr
 ln -sf $octoberConfigDir/kitty $dotConfig/kitty
-ln -sf $octoberConfigDir/quickshell $dotConfig/quickshell
-ln -sf $octoberConfigDir/swayosd $dotConfig/swayosd
-ln -sf $octoberConfigDir/wofi $dotConfig/wofi
-
-# Copy templates to pywal templates
-cp $octoberConfigDir/pywal/* $dotConfig/wal/templates/
+ln -sf $octoberConfigDir/noctalia $dotConfig/noctalia
