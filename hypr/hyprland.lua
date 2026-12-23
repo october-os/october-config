@@ -10,3 +10,8 @@ for file in io.popen([[ ls -pa  $HOME/.config/october-config/hypr/user/ | grep -
         require("user/" .. name)
     end
 end
+
+
+
+-- For Noctalia Color templates
+require("noctalia").apply_theme()

@@ -2,23 +2,18 @@
 -- Bindings
 --
 
-local hyprlock_config = os.getenv("HOME") .. "/.config/hypr/base/hyprlock.conf"
-
--- Hyprland management
-hl.bind(main_mod .. " + M", hl.dsp.exec_cmd("awww kill && hyprctl dispatch 'hl.dsp.exit()'"))
-hl.bind(main_mod .. " + SHIFT + L", hl.dsp.exec_cmd("hyprlock -c " .. hyprlock_config))
-
--- October management
-hl.bind(main_mod .. " + W", hl.dsp.exec_cmd(wallpaper_script))
+-- Session management
+hl.bind(main_mod .. " + M", hl.dsp.exec_cmd(ipc .. "session logout"))
+hl.bind(main_mod .. " + SHIFT + L", hl.dsp.exec_cmd(ipc .. "session lock"))
 
 -- Open apps
 hl.bind(main_mod .. " + RETURN", hl.dsp.exec_cmd(terminal))
 hl.bind(main_mod .. " + B", hl.dsp.exec_cmd(browser))
-hl.bind(main_mod .. " + R", hl.dsp.exec_cmd(app_launcher))
+hl.bind(main_mod .. "+R", hl.dsp.exec_cmd(ipc .. "panel-toggle launcher"))
 
 -- Screenshots
-hl.bind("SHIFT + PRINT", hl.dsp.exec_cmd("hyprshot -m output"))
-hl.bind("PRINT", hl.dsp.exec_cmd("hyprshot -m region"))
+hl.bind("SHIFT + PRINT", hl.dsp.exec_cmd(ipc .. "screenshot-fullscreen"))
+hl.bind("PRINT", hl.dsp.exec_cmd(ipc .. "screenshot-region"))
 
 -- Windows management
 hl.bind(main_mod .. " + Q", hl.dsp.window.close())
@@ -50,18 +45,19 @@ end
 hl.bind(main_mod .. " + mouse:272", hl.dsp.window.drag(),   { mouse = true })
 hl.bind(main_mod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
 
-
 -- Volume, multimedia and brightness
-hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("swayosd-client --output-volume raise"), { locked = true, repeating = true })
-hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("swayosd-client --output-volume lower"),      { locked = true, repeating = true })
+hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd(ipc .. "volume-up"), { locked = true })
+hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd(ipc .. "volume-down"), { locked = true })
+hl.bind("XF86AudioMute", hl.dsp.exec_cmd(ipc .. "volume-mute"), { locked = true })
+hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd(ipc .. "brightness-up"))
+hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd(ipc .. "brightness-down"))
 
-hl.bind("XF86AudioMute",        hl.dsp.exec_cmd("swayosd-client --output-volume mute-toggle"),     { locked = true })
-hl.bind("XF86AudioMicMute",     hl.dsp.exec_cmd("swayosd-client --input-volume mute-toggle"),   { locked = true })
+hl.bind("XF86AudioNext",  hl.dsp.exec_cmd(ipc .. "media next"), { locked = true })
+hl.bind("XF86AudioPause", hl.dsp.exec_cmd(ipc .. "media toggle"), { locked = true })
+hl.bind("XF86AudioPlay",  hl.dsp.exec_cmd(ipc .. "media toggle"), { locked = true })
+hl.bind("XF86AudioPrev",  hl.dsp.exec_cmd(ipc .. "media previous"), { locked = true })
 
-hl.bind("XF86MonBrightnessUp",  hl.dsp.exec_cmd("swayosd-client --brightness +10"),                  { locked = true, repeating = true })
-hl.bind("XF86MonBrightnessDown",hl.dsp.exec_cmd("swayosd-client --brightness -10"),                  { locked = true, repeating = true })
-
-hl.bind("XF86AudioNext",  hl.dsp.exec_cmd("swayosd-client --playerctl next"),       { locked = true })
-hl.bind("XF86AudioPause", hl.dsp.exec_cmd("swayosd-client --playerctl play-pause"), { locked = true })
-hl.bind("XF86AudioPlay",  hl.dsp.exec_cmd("swayosd-client --playerctl play-pause"), { locked = true })
-hl.bind("XF86AudioPrev",  hl.dsp.exec_cmd("swayosd-client --playerctl prev"),   { locked = true })
+-- Noctalia
+hl.bind(main_mod .. "+A", hl.dsp.exec_cmd(ipc .. "panel-toggle control-center"))
+hl.bind(main_mod .. "+comma", hl.dsp.exec_cmd(ipc .. "settings-toggle"))
+hl.bind("ALT + Tab", hl.dsp.exec_cmd(ipc .. "window-switcher"))

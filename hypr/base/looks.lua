@@ -7,10 +7,6 @@ hl.config({
         gaps_in  = 1,
         gaps_out = 5,
         border_size = 1,
-        col = {
-            active_border   = { colors = {"rgb(".. color6 ..")", "rgb(" .. color4 .. ")"}, angle = 45 },
-            inactive_border = "rgba(" .. color0 .. "88)",
-        },
         layout = "dwindle",
     },
 
@@ -20,14 +16,14 @@ hl.config({
         active_opacity   = 1.0,
         inactive_opacity = 1.0,
         shadow = {
-            enabled      = true,
-            range        = 7,
+            enabled      = false,
+            range        = 10,
             render_power = 2,
-            color        = "rgba(" .. color0 .. "55)",
+            color        = "#555555",
         },
 
         blur = {
-            enabled   = true,
+            enabled   = false,
             size      = 3,
             passes    = 2,
             special = true,
