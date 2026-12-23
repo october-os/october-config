@@ -2,7 +2,7 @@
 -- Variables
 --
 
-browser = "zen-browser"
+browser = "firefox"
 terminal = "kitty"
 main_mod = "SUPER"
 ipc = "noctalia msg "

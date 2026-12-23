@@ -184,6 +184,9 @@ directory = "~/.config/october-config/wallpapers"
 transition = [ "melt" ]
 transition_on_startup = true
 
+    [wallpaper.default]
+    path = "~/.config/october-config/wallpapers/wallpaper.png"
+
 [widget.clipboard]
 enabled = false
 
